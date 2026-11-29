@@ -1,0 +1,123 @@
+info:
+  name: Join a community
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{BASE}}/communities/{{communityId}}/join"
+  auth:
+    type: bearer
+    token: "{{user_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: Success
+    request:
+      url: "{{BASE}}/communities/{{communityId}}/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "You have successfully joined the community",
+            "data": null
+          }
+
+  - name: Community not found
+    request:
+      url: "{{BASE}}/communities/674abc123456789012345678/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 404
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "Community not found"
+          }
+
+  - name: Already a member
+    request:
+      url: "{{BASE}}/communities/{{communityId}}/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 409
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "User already a member of the community"
+          }
+
+  - name: User is banned from the community
+    request:
+      url: "{{BASE}}/communities/{{communityId}}/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 403
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "User is banned from this community"
+          }
+
+  - name: Community is full
+    request:
+      url: "{{BASE}}/communities/{{communityId}}/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 400
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "Room is full!"
+          }
+
+  - name: Invalid community ID
+    request:
+      url: "{{BASE}}/communities/invalid-id/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 400
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "Validation error"
+          }
