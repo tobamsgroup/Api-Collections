@@ -17,6 +17,25 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
+docs: |-
+  Adds the caller to the community as a member. No body. The member row is built from the caller's account (`userId`, `fullName`, `photo`, `occupation`, `role`) plus `joinedAt`, which starts the member's unread count, so they are not shown the community's earlier history as unread.
+
+  **Access:** any authenticated role (`ADMIN` additionally needs `AdminPrivilege` SUPER/USER MANAGEMENT/CUSTOMER SERVICE; `SUPER_ADMIN` is unrestricted). Callers always join as themselves; there is no way to add someone else.
+
+  **HTTP join vs. the socket `community:join` event:** this route only records membership and returns a clear status code. It does not subscribe the caller's socket to the room or announce the join. Emit `community:join` afterwards to receive live messages; the socket handler sees the caller is already a member and does not add them again. Sending both at the same time is safe: the add is one conditional write, so the user is added once.
+
+  **Checks, in order**
+  1. `404` `Community not found`: unknown id, or the community was deleted.
+  2. `400` `This community is not open to new members`: the community is `paused`, `archived` or `deactivated`. A community with no stored status counts as active.
+  3. `403` `User is banned from this community`: the caller is in `restrictedUsers`.
+  4. `409` `User already a member of the community`.
+  5. `400` `Room is full!`: the community already has 100 members. When the last seats are taken by joins at the same moment, exactly one gets in and the rest get this error.
+
+  **Path params**
+  - `communityId` (24-hex, required). A malformed id is a `400` `ValidationError` from `validateParams`, before any check above.
+
+  **Response:** `200`, `data: null`. Read the community (`GET /communities/:communityId`) for the new `members` list and `isMember: true`.
+
 examples:
   - name: Success
     request:
@@ -51,6 +70,7 @@ examples:
         data: |-
           {
             "success": false,
+            "error": "NotFoundError",
             "message": "Community not found"
           }
 
@@ -68,6 +88,7 @@ examples:
         data: |-
           {
             "success": false,
+            "error": "DuplicateError",
             "message": "User already a member of the community"
           }
 
@@ -85,7 +106,26 @@ examples:
         data: |-
           {
             "success": false,
+            "error": "AuthorizationError",
             "message": "User is banned from this community"
+          }
+
+  - name: Community not active (paused, archived or deactivated)
+    request:
+      url: "{{BASE}}/communities/{{communityId}}/join"
+      method: POST
+      auth:
+        type: bearer
+        token: "{{user_access}}"
+    response:
+      status: 400
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "BadRequestError",
+            "message": "This community is not open to new members"
           }
 
   - name: Community is full
@@ -102,6 +142,7 @@ examples:
         data: |-
           {
             "success": false,
+            "error": "BadRequestError",
             "message": "Room is full!"
           }
 
@@ -119,5 +160,6 @@ examples:
         data: |-
           {
             "success": false,
-            "message": "Validation error"
+            "error": "ValidationError",
+            "message": "communityId: Must be a valid 24-character hexadecimal ObjectId"
           }

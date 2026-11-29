@@ -27,7 +27,7 @@ docs: |-
 
   **Response:** `createdBy` is the creator's resolved profile object, or `null` if that user can no longer be found — never a bare name string. `isMember` reflects whether the caller (always known, since the route requires auth) is in `members`.
 
-  The result is cached (`Caches.getUpdatedProfileById`/`addUpdatedProfile`) and cleared on every update, so a read immediately after an edit elsewhere is consistent, not stale.
+  The community is cached (`Caches.getUpdatedProfileById`/`addUpdatedProfile`) and the cache is cleared on every update, join and leave, so a read right after one of those is not stale. The cached copy holds no `isMember`: it is worked out from `members` on every read, for whoever is asking. (Before this, the cache kept the first caller's `isMember` and returned it to everyone for up to an hour.)
 
   **Path params**
   - `communityId` (24-hex, required — checked in the service, not by route-level `validateParams`).

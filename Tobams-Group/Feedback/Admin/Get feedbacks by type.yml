@@ -282,9 +282,16 @@ examples:
 docs: |-
   ## Admin feedback list
 
-  `GET /feedbacks?type=&page=&limit=`. Roles: `Super_Admin`, or `Admin` with any privilege.
+  `GET /feedbacks?type=&page=&limit=&search=&sortBy=&sortOrder=`. Roles: `Super_Admin`, or `Admin` with any privilege.
 
-  **Query:** `type` required, `Mentorship` or `Events` (exact case). `page` (default 1), `limit` (default 10). No search, no sort: newest `createdAt` first, `_id` tie-break **(BE PR)**.
+  **Query**
+  - `type` required, `Mentorship` or `Events` (exact case).
+  - `page` (default 1), `limit` (default 10, max 100). A non-positive or non-integer value is a `400`.
+  - `search` (optional, trimmed, max 100 chars; blank means no filter): case-insensitive match on the feedback text **or** the author's first name, last name or "first last". Treated as literal text, so `(` or `.` match themselves. The whole value is one phrase, not split into words. Author names are matched against at most 500 accounts, so a very short term may not find every author.
+  - `sortBy` (optional): `createdAt` (default) or `rating`.
+  - `sortOrder` (optional): `desc` (default) or `asc`.
+
+  **Order:** `createdAt` sorts by date, then `_id`, both in `sortOrder`. `rating` sorts by rating in `sortOrder`, feedback with no rating always last, then newest first, then `_id`. The `_id` tie-break means rows with the same timestamp never repeat or go missing between pages.
 
   **Response 200**
   ```json
@@ -296,9 +303,9 @@ docs: |-
         "receiver": { "firstName", "lastName", "currentCompany", "companyName", "currentRole", "occupation", "title", "photo", "averageRating" },
         "reviewer": [ { …same profile shape } ] } ] } }
   ```
-  - `totalCount` is every feedback of that `type`; there is no `pagination` object. Pages = `ceil(totalCount / limit)`.
+  - `totalCount` is every feedback matching `type` and `search`, not just this page; there is no `pagination` object. Pages = `ceil(totalCount / limit)`.
   - `rating` is 1-5 or absent. `fullname` is the author's name as stored.
   - `reviewer` is the profiles of the **reply** authors, present only when there are replies. The feedback's own author is `reviewerId` + `fullname`.
   - For `type=Events`, `receiver` is the event document instead of a profile.
 
-  **400:** `{ "success": false, "error": "ValidationError", "message": "type: Feedback type is required" }`
+  **400:** `{ "success": false, "error": "ValidationError", "message": "type: Feedback type is required" }`. Also `ValidationError` for an unknown `sortBy` or `sortOrder`, a bad `page`/`limit`, or a `search` over 100 chars.
