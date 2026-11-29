@@ -287,7 +287,7 @@ docs: |-
   **Query**
   - `type` required, `Mentorship` or `Events` (exact case).
   - `page` (default 1), `limit` (default 10, max 100). A non-positive or non-integer value is a `400`.
-  - `search` (optional, trimmed, max 100 chars; blank means no filter): case-insensitive match on the feedback text **or** the author's first name, last name or "first last". Treated as literal text, so `(` or `.` match themselves. The whole value is one phrase, not split into words. Author names are matched against at most 500 accounts, so a very short term may not find every author.
+  - `search` (optional, trimmed, max 100 chars; blank means no filter): split on whitespace into words (at most 6 are used). **Every** word must match, case-insensitively, either the feedback text or the author's first or last name, so `Ada Lovelace`, `Lovelace Ada` and `Lovelace communication` (author plus a word in the text) all work. Words are literal text, so `(` or `.` match themselves. Each word's author lookup covers at most 500 accounts, so a very short word may not find every author.
   - `sortBy` (optional): `createdAt` (default) or `rating`.
   - `sortOrder` (optional): `desc` (default) or `asc`.
 
