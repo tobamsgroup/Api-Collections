@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{BASE}}/job-apply/67d956adb3ea8eee43ef5cf4"
+  url: "{{BASE}}/job-apply/:applicationId"
+  params:
+    - name: applicationId
+      value: 67d956adb3ea8eee43ef5cf4
+      type: path
   auth:
     type: bearer
     token: "{{client_access}}"
@@ -19,10 +23,15 @@ settings:
 examples:
   - name: Success
     request:
-      url: "{{BASE}}/job-apply/67d956adb3ea8eee43ef5cf4"
+      url: "{{BASE}}/job-apply/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d956adb3ea8eee43ef5cf4
+          type: path
       method: GET
     response:
-      statusText: "200"
+      status: 200
+      statusText: OK
       headers:
         - name: Access-Control-Allow-Origin
           value: "*"
@@ -81,11 +90,11 @@ examples:
                   "email": "fawaztalent@gmail.com",
                   "country": "Nigeria",
                   "bio": "Here is my brief bio",
-                  "portfolioLink": "portfolio Link",
+                  "portfolioLink": "https://portfolio.example.com/ada",
                   "attachment": "image url in cloudinary",
                   "postId": "67d95578b3ea8eee43ef5ce4",
                   "jobTitle": "Software Engineer",
-                  "stage": "Interviewed",
+                  "stage": "Interview",
                   "applicantRole": "Talent",
                   "createdAt": "2025-03-18T11:19:09.773Z",
                   "updatedAt": "2025-03-24T13:39:41.569Z",
@@ -96,3 +105,74 @@ examples:
                   "location": "Lokoja, Kogi State"
               }
           }
+
+  - name: Malformed id
+    request:
+      url: "{{BASE}}/job-apply/:applicationId"
+      params:
+        - name: applicationId
+          value: not-an-id
+          type: path
+      method: GET
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "BadRequestError",
+            "message": "Invalid application ID format"
+          }
+  - name: Not found or not yours
+    description: Someone else's application gets the same 404 as a missing id
+    request:
+      url: "{{BASE}}/job-apply/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d956adb3ea8eee43ef5cf5
+          type: path
+      method: GET
+    response:
+      status: 404
+      statusText: Not Found
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "NotFoundError",
+            "message": "Job application not found"
+          }
+  - name: Role not allowed
+    description: e.g. a mentor, or an admin without SUPER, JOB POST MANAGEMENT or USER MANAGEMENT
+    request:
+      url: "{{BASE}}/job-apply/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d956adb3ea8eee43ef5cf4
+          type: path
+      method: GET
+    response:
+      status: 403
+      statusText: Forbidden
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "AuthorizationError",
+            "message": "Restricted Action, Unauthorized Access❗"
+          }
+
+docs: |-
+  One application by id. Allowed roles: `Super_Admin`, `Admin` (`SUPER`, `JOB POST MANAGEMENT` or `USER MANAGEMENT`), `Organisation`, `Talent`, `Intern`.
+
+  **Which applications:**
+
+  - Admins and super admins: any.
+  - Organisation: applications on its own posts.
+  - Talent or intern: their own, the same ones `GET /job-apply/my-applications` lists.
+
+  Anyone else's application is the same 404 as a missing id, `Job application not found`. A malformed id is a 400. Response shape is unchanged.

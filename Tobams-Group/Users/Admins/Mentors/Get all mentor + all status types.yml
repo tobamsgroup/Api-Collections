@@ -1,0 +1,305 @@
+info:
+  name: Get all mentor + all status types
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{BASE}}/admin/mentors/requests?page=1&limit=2&search=ada&status=rejected"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: limit
+      value: "2"
+      type: query
+    - name: search
+      value: ada
+      type: query
+    - name: status
+      value: rejected
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: Empty mentors (legacy GET /admin/mentors, not this route)
+    request:
+      url: "{{BASE}}/admin/mentors"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: access-control-allow-origin
+          value: "*"
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-xss-protection
+          value: "0"
+        - name: access-control-allow-methods
+          value: GET, POST, PATCH, DELETE, PUT
+        - name: access-control-allow-headers
+          value: "*"
+        - name: x-request-id
+          value: 1782321931831-yoa16a2ct
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "118"
+        - name: etag
+          value: W/"76-pERlYl3qHKdMrsvC809AL9Ugplw"
+        - name: date
+          value: Wed, 24 Jun 2026 17:25:32 GMT
+        - name: connection
+          value: keep-alive
+        - name: keep-alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "All mentors retrieved successfully",
+            "data": {
+              "currentCount": 0,
+              "totalCount": 0,
+              "usersObj": []
+            }
+          }
+  - name: Success (legacy GET /admin/mentors, not this route)
+    request:
+      url: "{{BASE}}/admin/mentors"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: date
+          value: Wed, 24 Jun 2026 17:35:01 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "590"
+        - name: connection
+          value: keep-alive
+        - name: access-control-allow-credentials
+          value: "true"
+        - name: access-control-allow-headers
+          value: "*"
+        - name: access-control-allow-methods
+          value: GET, POST, PATCH, DELETE, PUT
+        - name: access-control-allow-origin
+          value: "*"
+        - name: content-security-policy
+          value: "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+        - name: cross-origin-opener-policy
+          value: same-origin
+        - name: cross-origin-resource-policy
+          value: same-origin
+        - name: etag
+          value: W/"79c-rzd+MVCuavpr1MMGtS+DF3lHkMQ"
+        - name: origin-agent-cluster
+          value: ?1
+        - name: referrer-policy
+          value: no-referrer
+        - name: rndr-id
+          value: 63488ebc-d603-448b
+        - name: server
+          value: cloudflare
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: vary
+          value: Accept-Encoding
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-dns-prefetch-control
+          value: off
+        - name: x-download-options
+          value: noopen
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: x-render-origin-server
+          value: Render
+        - name: x-request-id
+          value: 1782322498569-p89sqtwm6
+        - name: x-xss-protection
+          value: "0"
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: cf-ray
+          value: a10d7c783bbf28eb-LHR
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "All mentors retrieved successfully",
+            "data": {
+              "currentCount": 4,
+              "totalCount": 4,
+              "usersObj": [
+                {
+                  "_id": "69fdc999714f9aab6ea2d9ac",
+                  "title": "Development Team Lead",
+                  "firstName": "taofeeq",
+                  "lastName": "abdulrasaq",
+                  "email": "rolatzarza@gmail.com",
+                  "location": {
+                    "country": "Afghanistan",
+                    "city": "Ilorin"
+                  },
+                  "photo": "",
+                  "profile": "Mentor",
+                  "skills": [
+                    "Communication",
+                    "Leadership"
+                  ],
+                  "mentorshipType": [],
+                  "averageRating": 0,
+                  "companyName": "Tobams Group",
+                  "status": "Approved",
+                  "createdAt": "2026-05-08T11:31:37.485Z",
+                  "updatedAt": "2026-05-08T11:31:38.180Z",
+                  "yearsOfExperience": "3-5 years",
+                  "availability": []
+                },
+                {
+                  "_id": "69fdcb52714f9aab6ea2d9c7",
+                  "title": "Engineer",
+                  "firstName": "Paul",
+                  "lastName": "Jibola",
+                  "email": "jibolapaul11+1@gmail.com",
+                  "location": {
+                    "country": "United Kingdom",
+                    "city": "UK"
+                  },
+                  "photo": "",
+                  "profile": "Mentor",
+                  "skills": [
+                    "Communication"
+                  ],
+                  "mentorshipType": [],
+                  "averageRating": 0,
+                  "companyName": "Tobams",
+                  "status": "Approved",
+                  "createdAt": "2026-05-08T11:38:58.680Z",
+                  "updatedAt": "2026-05-08T11:38:59.271Z",
+                  "yearsOfExperience": "3-5 years",
+                  "availability": []
+                },
+                {
+                  "_id": "69fdcc91714f9aab6ea2d9fa",
+                  "title": "designer",
+                  "firstName": "courage",
+                  "lastName": "eze",
+                  "email": "courage.eze@tobamsgroup.com",
+                  "location": {
+                    "country": "Nigeria",
+                    "city": "lagos"
+                  },
+                  "photo": "",
+                  "profile": "Mentor",
+                  "skills": [
+                    "Communication"
+                  ],
+                  "mentorshipType": [],
+                  "averageRating": 0,
+                  "companyName": "Tobams",
+                  "status": "Approved",
+                  "createdAt": "2026-05-08T11:44:17.429Z",
+                  "updatedAt": "2026-05-08T11:44:18.003Z",
+                  "yearsOfExperience": "3-5 years",
+                  "availability": []
+                },
+                {
+                  "_id": "69fe1aa16118101464fd5485",
+                  "title": "Engineer",
+                  "firstName": "Paul",
+                  "lastName": "Jibola",
+                  "email": "jibolapaul11+2@gmail.com",
+                  "location": {
+                    "country": "United Kingdom",
+                    "city": "UK"
+                  },
+                  "photo": "",
+                  "profile": "Mentor",
+                  "skills": [
+                    "Collaboration",
+                    "Leadership"
+                  ],
+                  "mentorshipType": [],
+                  "averageRating": 0,
+                  "companyName": "Tobams",
+                  "status": "Approved",
+                  "createdAt": "2026-05-08T17:17:21.653Z",
+                  "updatedAt": "2026-05-08T17:17:22.624Z",
+                  "yearsOfExperience": "<3 years",
+                  "availability": []
+                }
+              ]
+            }
+          }
+
+docs: |-
+  ## Mentor registrations (merged list)
+
+  `GET /admin/mentors/requests`. Roles: `Super_Admin`, or `Admin` with `SUPER` or `USER MANAGEMENT`.
+
+  > The two saved examples were captured from the older `GET /admin/mentors`, not from this route. Use the schema below.
+
+  **Query**
+  - `page` (default 1), `limit` (default 10, max 100). A blank `page` or `limit` is a 400.
+  - `status`: `Pending`, `Approved`, `Rejected`, any case. Blank = all. Anything else is a 400.
+  - `search`: whitespace-split, max 6 terms; every term must match `firstName`, `lastName`, `email`, `companyName` or `telephone`.
+  - **No server-side sort.** Order is fixed: newest `createdAt` first, `_id` as tie-break. Keep the Admin sort control hidden.
+
+  **Success 200**
+  ```json
+  { "success": true, "message": "Mentor requests retrieved successfully",
+    "data": [ { "_id": "…", "userId": "…", "title": "…", "firstName": "…", "lastName": "…", "email": "…", "telephone": "…",
+      "location": {}, "photo": "…", "companyName": "…", "occupation": "…", "bio": "…", "profile": "Mentor",
+      "accountStatus": "Active", "mentorshipType": "…", "yearsOfExperience": "…", "averageRating": 0,
+      "availability": [], "status": "Approved", "createdAt": "…", "updatedAt": "…" } ],
+    "pagination": { "total": 2, "page": 1, "limit": 10, "pages": 1, "hasNext": false, "hasPrev": false },
+    "counts": { "total": 3, "Pending": 0, "Approved": 2, "Rejected": 1 } }
+  ```
+  - `pagination.total` follows `status` and `search`. `counts` follow `search` only and **ignore `status`** (tab badges). So `status=approved` gives `pagination.total` 2 and counts `3/0/2/1`. Intentional.
+  - Row ids: a live mentor's `_id`/`userId` is the account id (use with `PATCH /admin/mentorship-review/:mentorId`). A rejected row's `_id` is the rejected-mentor record (use with `GET /admin/mentors/rejected/:id`); its `userId` is the original account id and it carries `feedback`.
+  - Empty: `200`, `data: []`.
+
+  **400** `{ "success": false, "error": "ValidationError", "message": "status: …" }`
+
+  **Verify (read-only):** `?page=1&limit=2`, `?page=2&limit=2`, `?status=approved`, `?status=rejected&search=<name>`.

@@ -10,50 +10,52 @@ http:
     - name: dateFilter
       value: 3 days ago
       type: query
+      description: "Optional. 'last 24 hours'|'3 days ago'|'1 week ago'|'1 month ago'|'custom'. Any case"
       disabled: true
     - name: search
       value: developer
       type: query
+      description: "Optional. 1 to 500 characters"
       disabled: true
-    - name: sortPresent
+    - name: sortPreset
       value: last_month
       type: query
+      description: "Optional. most_recent|seven_days_ago|this_month|last_month. Default most_recent"
       disabled: true
     - name: role
       value: Talent
       type: query
+      description: "Optional. Talent|Intern. Any case"
       disabled: true
     - name: page
       value: "1"
       type: query
+      description: "Optional. Default 1"
       disabled: true
     - name: limit
       value: "8"
       type: query
+      description: "Optional. Default 10, max 100"
       disabled: true
     - name: stage
       value: ""
       type: query
-      disabled: true
-    - name: page
-      value: ""
-      type: query
-      disabled: true
-    - name: limit
-      value: ""
-      type: query
+      description: "Optional. Applied|Shortlisted|Assessment|Interview|Hired|Rejected. Any case"
       disabled: true
     - name: clientId
       value: ""
       type: query
+      description: "Optional. 24-hex id of an organisation. Ignored for an organisation, which only sees its own"
       disabled: true
     - name: from
       value: 2026-08-01
       type: query
+      description: "YYYY-MM-DD. Only with dateFilter=custom, where it is required"
       disabled: true
     - name: to
       value: 2026-09-01
       type: query
+      description: "YYYY-MM-DD. Only with dateFilter=custom, where it is required. Not before from"
       disabled: true
   auth:
     type: bearer
@@ -69,7 +71,7 @@ settings:
 examples:
   - name: Empty data
     request:
-      url: "{{BASE}}/job-apply/admin"
+      url: "{{BASE}}/job-apply/tech-talents"
       method: GET
       params:
         - name: stage
@@ -139,7 +141,7 @@ examples:
         data: |-
           {
             "success": true,
-            "message": "Job applications fetched successfully",
+            "message": "Client job applications fetched successfully",
             "data": {
               "result": [],
               "pagination": {
@@ -153,17 +155,16 @@ examples:
               "stageCounts": {
                 "Applied": 0,
                 "Shortlisted": 0,
-                "Scheduled for Interview": 0,
-                "Interviewed": 0,
-                "Rejected": 0,
-                "Reviewed": 0,
-                "Hired": 0
+                "Assessment": 0,
+                "Interview": 0,
+                "Hired": 0,
+                "Rejected": 0
               }
             }
           }
   - name: Validation error
     request:
-      url: "{{BASE}}/job-apply/admin?clientId=&dateFilter=&search=&from=2026-08-01&to=2026-09-01&sortPresent=last_month&role=&page=&limit="
+      url: "{{BASE}}/job-apply/tech-talents?clientId=&dateFilter=&search=&from=2026-08-01&to=2026-09-01&sortPreset=last_month&role=&page=&limit="
       method: GET
       params:
         - name: stage
@@ -194,7 +195,7 @@ examples:
         - name: to
           value: 2026-09-01
           type: query
-        - name: sortPresent
+        - name: sortPreset
           value: last_month
           type: query
           description: most_recent|seven_days_ago|this_month|last_month Default to most_recent
@@ -262,11 +263,11 @@ examples:
           {
             "success": false,
             "error": "ValidationError",
-            "message": "clientId: Invalid client ID; role: Invalid option: expected one of \"Talent\"|\"Intern\"; search: Too small: expected string to have >=1 characters; dateFilter: Invalid option: expected one of \"last 24 hours\"|\"3 days ago\"|\"1 week ago\"|\"1 month ago\"|\"custom\"; page: Too small: expected number to be >=1; limit: Too small: expected number to be >=1"
+            "message": "clientId: Invalid client ID; role: Invalid option: expected one of \"Talent\"|\"Intern\"; search: Too small: expected string to have >=1 characters; page: Too small: expected number to be >=1; limit: Too small: expected number to be >=1"
           }
   - name: Validation error (date range filtering)
     request:
-      url: "{{BASE}}/job-apply/admin?dateFilter=3 days ago&search=developer&sortPresent=last_month&role=Talent&page=1&limit=8"
+      url: "{{BASE}}/job-apply/tech-talents?dateFilter=3 days ago&from=2026-08-01&to=2026-09-01"
       method: GET
       params:
         - name: stage
@@ -292,30 +293,33 @@ examples:
         - name: search
           value: developer
           type: query
+          disabled: true
         - name: from
           value: 2026-08-01
           type: query
-          disabled: true
         - name: to
           value: 2026-09-01
           type: query
-          disabled: true
-        - name: sortPresent
+        - name: sortPreset
           value: last_month
           type: query
           description: most_recent|seven_days_ago|this_month|last_month Default to most_recent
+          disabled: true
         - name: role
           value: Talent
           type: query
           description: Talent|Intern
+          disabled: true
         - name: page
           value: "1"
           type: query
           description: default to 1
+          disabled: true
         - name: limit
           value: "8"
           type: query
           description: default to 10
+          disabled: true
     response:
       status: 400
       statusText: Bad Request
@@ -372,7 +376,7 @@ examples:
           }
   - name: Empty with filter
     request:
-      url: "{{BASE}}/job-apply/tech-talents?dateFilter=3 days ago&search=developer&sortPresent=last_month&role=Talent&page=1&limit=8"
+      url: "{{BASE}}/job-apply/tech-talents?dateFilter=3 days ago&search=developer&sortPreset=last_month&role=Talent&page=1&limit=8"
       method: GET
       params:
         - name: dateFilter
@@ -381,7 +385,7 @@ examples:
         - name: search
           value: developer
           type: query
-        - name: sortPresent
+        - name: sortPreset
           value: last_month
           type: query
         - name: role
@@ -502,7 +506,7 @@ examples:
           value: developer
           type: query
           disabled: true
-        - name: sortPresent
+        - name: sortPreset
           value: last_month
           type: query
           disabled: true
@@ -597,6 +601,8 @@ examples:
             "data": {
               "result": [
                 {
+                  "applicationId": "6a7433f874176697c21deb79",
+                  "candidateId": "6a730e347077daabc897b6fa",
                   "candidateName": "David Dappa",
                   "candidateEmail": "daviddappa245@gmail.com",
                   "appliedRole": "Social Media Manager O",
@@ -615,7 +621,7 @@ examples:
                 "hasPrev": false
               },
               "stageCounts": {
-                "Applied": 0,
+                "Applied": 1,
                 "Shortlisted": 0,
                 "Assessment": 0,
                 "Interview": 0,
@@ -624,3 +630,16 @@ examples:
               }
             }
           }
+
+docs: |-
+  **Inputs ignore case and surrounding spaces:** `stage`, `role`, `dateFilter`, `sortPreset`. `stage=Interviewed` is still accepted and means `Interview`. Unknown values are a 400.
+
+  **Stages:** `Applied`, `Shortlisted`, `Assessment`, `Interview`, `Hired`, `Rejected`.
+
+  **Rows** include `rejectedAtStage`: the stage a rejected applicant had reached, `null` otherwise and on rows rejected before the field existed.
+
+  **Rows** include `candidatePhoto`: the applicant account's profile photo URL, for talents and interns. `null` for a guest application (no account), an account with no photo, or an account deleted after applying. If the photo lookup fails, the list still loads and every `candidatePhoto` is `null`.
+
+  **`jobPostId`** on every row is the application's job post id. Send it as `jobPostId` to `POST /interviews/schedule` and `POST /interviews/schedule/bulk`.
+
+  **`stageCounts`** feeds the tabs. It ignores the `stage` filter and respects the other filters.

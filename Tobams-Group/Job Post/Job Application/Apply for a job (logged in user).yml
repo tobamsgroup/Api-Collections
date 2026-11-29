@@ -10,19 +10,16 @@ http:
     type: json
     data: |-
       {
-          "fullName": "Fawaz Agara",
-          "phoneNumber": "+2340970087834",
-          "email": "fawazabdganiyu@gmail.com",
-          "location": "Lokoja, Kogi State",
-          "country": "Nigeria",
-          "bio": "Here is my brief bio",
-          "portfolioLink": "portfolio Link",
-          "resume": "image url in cloudinary",
-          "coverLetter": "cover letter url",
-          "postId": "69456564af239e8238541b15",
-          "jobTitle": "Fullstack Developer",
-          "organisationId" : "690c63fc45047c4e4030fee3"
-          // "owner": "In-House" // For in house job application only
+          "fullName": "Fawaz Agara", // required. 2 to 100 characters
+          "phoneNumber": "+2340970087834", // required. 7 to 20 characters
+          "email": "fawazabdganiyu@gmail.com", // required. Must be your own account's email
+          "location": "Lokoja, Kogi State", // optional. Up to 100 characters
+          "country": "Nigeria", // required. 2 to 50 characters
+          "bio": "Here is my brief bio", // optional. 10 to 1000 characters
+          "portfolioLink": "https://portfolio.example.com/ada", // optional. Must be a valid URL, up to 500 characters
+          "resume": "image url in cloudinary", // optional. Up to 500 characters
+          "coverLetter": "cover letter url", // optional. Up to 3000 characters
+          "postId": "69456564af239e8238541b15" // required
       }
   auth:
     type: bearer
@@ -43,24 +40,147 @@ examples:
         type: json
         data: |-
           {
-              "fullName": "Fawaz Abdganiyu",
-              "phoneNumber": "+2340970087834",
-              "email": "fawaztalent@gmail.com",
-              "location": "Lokoja, Kogi State",
-              "country": "Nigeria",
-              "bio": "Here is my brief bio",
-              "portfolioLink": "portfolio Link",
-              "resume": "image url in cloudinary",
-              "coverLetter": "cover letter url",
-              "postId": "67d95578b3ea8eee43ef5ce4",
-              "jobTitle": "Software Engineer",
-              "organisationId" : "67bf2c6a974a6b52304105a0"
-              // "owner": "In-House" // For in house job application only
+              "fullName": "Fawaz Abdganiyu", // required. 2 to 100 characters
+              "phoneNumber": "+2340970087834", // required. 7 to 20 characters
+              "email": "fawaztalent@gmail.com", // required. Must be your own account's email
+              "location": "Lokoja, Kogi State", // optional. Up to 100 characters
+              "country": "Nigeria", // required. 2 to 50 characters
+              "bio": "Here is my brief bio", // optional. 10 to 1000 characters
+              "portfolioLink": "https://portfolio.example.com/ada", // optional. Must be a valid URL, up to 500 characters
+              "resume": "image url in cloudinary", // optional. Up to 500 characters
+              "coverLetter": "cover letter url", // optional. Up to 3000 characters
+              "postId": "67d95578b3ea8eee43ef5ce4" // required
           }
     response:
-      headers:
-        - name: Content-Type
-          value: application/json
+      status: 201
+      statusText: Created
       body:
         type: json
-        data: ""
+        data: |-
+          {
+            "success": true,
+            "message": "Job Application successfully",
+            "data": {
+              "_id": "67d95f590b44aad1ccf50a4e",
+              "fullName": "Ada Lovelace",
+              "phoneNumber": "+2348012345678",
+              "email": "ada@example.com",
+              "country": "Nigeria",
+              "bio": "Frontend engineer with three years of experience.",
+              "portfolioLink": "https://portfolio.example.com/ada",
+              "resume": "https://cdn.example.com/ada-cv.pdf",
+              "postId": "67d95578b3ea8eee43ef5ce4",
+              "jobTitle": "Software Engineer",
+              "stage": "Applied",
+              "applicantRole": "Talent",
+              "organisationId": "67bf2c6a974a6b52304105a0",
+              "userId": "67b661d7c84dd7079b9e7d56",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "location": "Lokoja, Kogi State",
+              "coverLetter": "cover letter url",
+              "updatedAt": "2026-11-02T09:00:00.000Z"
+            }
+          }
+  - name: Email does not match
+    description: email must be the signed-in account's own address
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+    response:
+      status: 403
+      statusText: Forbidden
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "AuthorizationError",
+            "message": "Email does not match"
+          }
+  - name: Missing required fields
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {}
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "fullName: Invalid input: expected string, received undefined; phoneNumber: Invalid input: expected string, received undefined; email: Invalid email address; country: Invalid input: expected string, received undefined; postId: Invalid input: expected string, received undefined"
+          }
+  - name: Intern applying to a talents-only post
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "BadRequestError",
+            "message": "This job is not open to intern applicants"
+          }
+  - name: Post closed
+    description: The post is not Published
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+    response:
+      status: 403
+      statusText: Forbidden
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "AuthorizationError",
+            "message": "This job posting has expired or closed. Please watch out for new job opportunities."
+          }
+  - name: Post not found
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+    response:
+      status: 404
+      statusText: Not Found
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "NotFoundError",
+            "message": "Post not found"
+          }
+  - name: Client post whose organisation is gone
+    request:
+      url: "{{BASE}}/job-apply/"
+      method: POST
+    response:
+      status: 404
+      statusText: Not Found
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "NotFoundError",
+            "message": "This job post is no longer available"
+          }
+
+docs: |-
+  `email` must be the signed-in user's own address, in any case. Any other address is a 403.
+
+  Applying again updates the same application's form fields and keeps its stage. Email matches in any case.
+
+  Server-managed fields are ignored if sent: `stage`, `rejectedAtStage`, `assessmentDetails`, `assessmentAttachments`, `organisationId`, `company`, `applicantRole`, `userId`, `jobTitle`. `jobTitle`, `company` and `organisationId` come from the post.

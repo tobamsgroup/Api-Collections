@@ -10,13 +10,16 @@ http:
     type: json
     data: |-
       {
-          "email": "{{LOGIN_EMAIL}}",
-          "password": "{{LOGIN_PASSWORD}}"
-      //   "email": "{{ADMIN_EMAIL}}",
-      //   "password": "{{ADMIN_PASSWORD}}"
+        "email": "{{ORGANISATION_EMAIL}}",
+        "password": "{{ORGANISATION_PASSWORD}}"
       }
 
 runtime:
+  variables:
+    - name: SUPER_ADMIN_EMAIL
+      value: ""
+    - name: SUPER_ADMIN_PASSWORD
+      value: ""
   scripts:
     - type: after-response
       code: |-

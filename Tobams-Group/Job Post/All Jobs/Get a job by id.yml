@@ -410,3 +410,6 @@ examples:
                   "isApplied": false
               }
           }
+
+docs: |-
+  `isApplied` is matched on the signed-in user's email in any case, the same way applying matches it.

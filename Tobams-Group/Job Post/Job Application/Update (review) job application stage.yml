@@ -5,13 +5,17 @@ info:
 
 http:
   method: PATCH
-  url: "{{BASE}}/job-apply/stages/67d95f590b44aad1ccf50a4e"
+  url: "{{BASE}}/job-apply/stages/:applicationId"
+  params:
+    - name: applicationId
+      value: 67d95f590b44aad1ccf50a4e
+      type: path
   body:
     type: json
     data: |-
       {
-          "postId": "67d95578b3ea8eee43ef5ce4",
-          "stage": "Rejected"  // Applied | Shortlisted | Interviewed | Rejected | Reviewed | Hired
+          "postId": "67d95578b3ea8eee43ef5ce4", // optional. When sent, must match the application's post
+          "stage": "Rejected" // required. Shortlisted | Assessment | Interview | Hired | Rejected. Any case
       }
   auth:
     type: bearer
@@ -26,17 +30,22 @@ settings:
 examples:
   - name: To Shortlist
     request:
-      url: "{{BASE}}/job-apply/stages/67d95f590b44aad1ccf50a4e"
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
       method: PATCH
       body:
         type: json
         data: |-
           {
-              "postId": "67d95578b3ea8eee43ef5ce4",
-              "stage": "Shortlisted" // Shortlisted | Rejected | Reviewed | Hired
+              "postId": "67d95578b3ea8eee43ef5ce4", // optional. When sent, must match the application's post
+              "stage": "Shortlisted" // required. Shortlisted | Assessment | Interview | Hired | Rejected. Any case
           }
     response:
-      statusText: "200"
+      status: 200
+      statusText: OK
       headers:
         - name: Access-Control-Allow-Origin
           value: "*"
@@ -87,7 +96,7 @@ examples:
         data: |-
           {
               "success": true,
-              "message": "Application stage updated successfully",
+              "message": "Applicant stage updated to Shortlisted successfully",
               "data": {
                   "_id": "67d95f590b44aad1ccf50a4e",
                   "fullName": "Fawaz Abdganiyu",
@@ -95,7 +104,7 @@ examples:
                   "email": "fawazintern@gmail.com",
                   "country": "Nigeria",
                   "bio": "Here is my brief bio",
-                  "portfolioLink": "portfolio Link",
+                  "portfolioLink": "https://portfolio.example.com/ada",
                   "attachment": "image url in cloudinary",
                   "postId": "67d95578b3ea8eee43ef5ce4",
                   "jobTitle": "Software Development",
@@ -109,31 +118,187 @@ examples:
           }
   - name: To reject
     request:
-      url: "{{BASE}}/job-apply/stages/67d95f590b44aad1ccf50a4e"
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
       method: PATCH
       body:
         type: json
         data: |-
           {
-              "postId": "67d95578b3ea8eee43ef5ce4",
-              "stage": "Rejected"  //  Shortlisted | Rejected | Reviewed | Hired
+              "postId": "67d95578b3ea8eee43ef5ce4", // optional. When sent, must match the application's post
+              "stage": "Rejected" // required. Shortlisted | Assessment | Interview | Hired | Rejected. Any case
           }
     response:
+      status: 200
+      statusText: OK
       body:
-        type: text
-        data: ""
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Applicant stage updated to Rejected successfully",
+            "data": {
+              "_id": "67d95f590b44aad1ccf50a4e",
+              "fullName": "Ada Lovelace",
+              "phoneNumber": "+2348012345678",
+              "email": "ada@example.com",
+              "country": "Nigeria",
+              "bio": "Frontend engineer with three years of experience.",
+              "portfolioLink": "https://portfolio.example.com/ada",
+              "resume": "https://cdn.example.com/ada-cv.pdf",
+              "postId": "67d95578b3ea8eee43ef5ce4",
+              "jobTitle": "Software Engineer",
+              "stage": "Rejected",
+              "applicantRole": "Talent",
+              "organisationId": "67bf2c6a974a6b52304105a0",
+              "userId": "67b661d7c84dd7079b9e7d56",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "rejectedAtStage": "Shortlisted",
+              "updatedAt": "2026-11-02T09:00:00.000Z"
+            }
+          }
   - name: To hire
     request:
-      url: "{{BASE}}/job-apply/stages/67d95f590b44aad1ccf50a4e"
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
       method: PATCH
       body:
         type: json
         data: |-
           {
-              "postId": "67d95578b3ea8eee43ef5ce4",
-              "stage": "Hired"  // Shortlisted | Rejected | Reviewed | Hired
+              "postId": "67d95578b3ea8eee43ef5ce4", // optional. When sent, must match the application's post
+              "stage": "Hired" // required. Shortlisted | Assessment | Interview | Hired | Rejected. Any case
           }
     response:
+      status: 200
+      statusText: OK
       body:
-        type: text
-        data: ""
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Applicant stage updated to Hired successfully",
+            "data": {
+              "_id": "67d95f590b44aad1ccf50a4e",
+              "fullName": "Ada Lovelace",
+              "phoneNumber": "+2348012345678",
+              "email": "ada@example.com",
+              "country": "Nigeria",
+              "bio": "Frontend engineer with three years of experience.",
+              "portfolioLink": "https://portfolio.example.com/ada",
+              "resume": "https://cdn.example.com/ada-cv.pdf",
+              "postId": "67d95578b3ea8eee43ef5ce4",
+              "jobTitle": "Software Engineer",
+              "stage": "Hired",
+              "applicantRole": "Talent",
+              "organisationId": "67bf2c6a974a6b52304105a0",
+              "userId": "67b661d7c84dd7079b9e7d56",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "updatedAt": "2026-11-02T09:00:00.000Z"
+            }
+          }
+  - name: Refused move
+    description: Hired needs the applicant to be at Interview
+    request:
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
+      method: PATCH
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "BadRequestError",
+            "message": "Stage update not allowed. Applicant must be interviewed before hiring"
+          }
+
+  - name: Not found or another organisation's application
+    description: Also returned when postId is sent and does not match the application's post
+    request:
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4f
+          type: path
+      method: PATCH
+    response:
+      status: 404
+      statusText: Not Found
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "NotFoundError",
+            "message": "Job application not found"
+          }
+  - name: Invalid stage
+    request:
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+              "stage": "Applied"
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "stage: stage must be one of: Shortlisted, Assessment, Interview, Hired, Rejected"
+          }
+  - name: Changed by another request
+    request:
+      url: "{{BASE}}/job-apply/stages/:applicationId"
+      params:
+        - name: applicationId
+          value: 67d95f590b44aad1ccf50a4e
+          type: path
+      method: PATCH
+    response:
+      status: 409
+      statusText: Conflict
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "DuplicateError",
+            "message": "Application stage was changed by another request. Refresh and try again."
+          }
+
+docs: |-
+  **Forward only:** `Applied` > `Shortlisted` > `Assessment` > `Interview` > `Hired`.
+
+  - Skipping forward is allowed, except `Hired` needs `Interview`.
+  - `Rejected` is reachable from anything except `Hired`, and is final.
+  - Failing an assessment or interview moves nobody. They stay where they are until rejected.
+  - A refused move is a 400. `Applied` is never a target.
+
+  `ADMIN` and `SUPER_ADMIN` may move backward or undo a rejection to correct mistakes, but can't move anyone out of `Hired` or into it from before `Interview`.
+
+  `stage` ignores case and surrounding spaces. `Interviewed` is accepted and means `Interview`.
+
+  `postId` is optional. When sent, it must match the application's post.
