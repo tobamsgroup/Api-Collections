@@ -18,11 +18,11 @@ http:
     - name: category
       value: ""
       type: query
-      description: '"Internship", "Mentorship", "Job", "Course", "Event", "Chat", "Connection"'
+      description: "Exact stored category, lowercase: job, internship, mentorship, interview, event, message, assessment, ... (see Docs). Blank = all"
     - name: status
       value: ""
       type: query
-      description: '"read" or "unread"'
+      description: "read or unread (also sent, delivered). Blank = all"
   auth:
     type: bearer
     token: "{{talent_access}}"
@@ -126,3 +126,26 @@ examples:
                   ]
               }
           }
+
+docs: |-
+  ## My notifications
+
+  `GET /notifications`. Any signed-in role (`Admin` needs `SUPER` or `USER MANAGEMENT`). Returns the caller's own notifications. A platform admin may pass `?userId=` to read someone else's; anyone else naming another id gets a 403.
+
+  **Query:** `page` (default 1), `limit` (default 10), `category` and `status`. Both filters are exact matches on the stored value, so send them lowercase as listed below; `Job` or `Internship` (capitalised) match nothing.
+
+  **Response 200:** `data: { currentCount, totalCount, notifications[] }`. Each row: `_id`, `receiverId`, `receiverRole`, `category`, `title`, `message`, `actionId`, `actionUrl`, `status`, `seen`, `createdAt`.
+
+  ### Job and internship alerts: one category, shown by role
+  `category: "job"` is the canonical category for a new job **or internship** post, because one post can target both roles. Each row is stored per receiver with `receiverRole`, and `actionUrl` already points to that role's page. Label it by the viewer's role:
+  - `Intern`: show **Internship**; `actionUrl` is `/intern/internships/:postId`
+  - `Talent`: show **Job**; `actionUrl` is `/talent/my-jobs/:postId`
+  - `Organisation` / `Admin`: their own job pages (`/client/jobs`, `/admin/jobs/:id`)
+
+  To filter an intern's internship alerts, send `category=job` (the role is already the caller's). `internship`, `new_internship` and `new_internships` are older intern-only categories (internship application updates and legacy alerts); show those as Internship too.
+
+  ```json
+  { "_id": "…", "receiverId": "…", "receiverRole": "Intern", "category": "job",
+    "title": "New Job Posted", "message": "A new Frontend Developer position at Acme has been posted. Check it out now!",
+    "actionId": "<postId>", "actionUrl": "/intern/internships/<postId>", "status": "unread", "seen": false, "createdAt": "…" }
+  ```

@@ -115,10 +115,4 @@ docs: |-
 
   **Two-factor authentication** is a separate endpoint and does work for admins: `PATCH /auth/update-mfa/:email` (see `Users/Authentications/Update MFA`).
 
-  ### Notification `category` vs. what the user sees
-  `category: "job"` is the canonical category for a new job **or internship** post, because one post can target both roles. Each notification row is stored per receiver with `receiverRole`, and `actionUrl` already points to the right page. Present it by the viewer's role:
-  - `Intern` → label **Internship**, link `/intern/internships/:postId`
-  - `Talent` → label **Job**, link `/talent/my-jobs/:postId`
-  - `Organisation` / `Admin` → their own job pages (`/client/jobs`, `/admin/jobs/:id`)
-
-  The shared category stays `job`. `internship`, `new_internship` and `new_internships` are older intern-only categories (internship application updates and legacy alerts); show those as Internship.
+  Job vs internship labels for notifications: see `Notification/Get a user notifications`.

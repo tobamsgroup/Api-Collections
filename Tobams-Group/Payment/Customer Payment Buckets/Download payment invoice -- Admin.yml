@@ -26,8 +26,6 @@ docs: |-
 
   `GET /pay/customer-buckets/transaction/:transactionId/invoice`. Roles: `Admin`, `Super_Admin`.
 
-  > Ships with backend PR tobamsgroup/Tobams-Group-BE#921. Not on staging until it is merged and deployed.
-
   Works for **any successful payment, whatever its purpose**: subscription, add-ons, assessment, course, webinar, social event, HATT support, recruitment, and so on. Use the `transactionId` from a `GET /pay/customer-buckets/platform-transactions` row.
 
   **Invoice number:** each payment gets one number, the first time anyone (admin or payer) asks for its invoice. Later downloads, the payer's own download and resends all use that same number. A subscription invoice the Paystack webhook already wrote for the same reference is reused.

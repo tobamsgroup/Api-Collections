@@ -77,8 +77,6 @@ examples:
           }
 
 docs: |-
-  > Ships with backend branch `fawaz/bulk-interview-scheduling-88e2de`; staging returns 404 for this route until it is deployed.
-
   **Who:** same as `POST /interviews/schedule`. An organisation schedules on its own applications; admins and super admins schedule as themselves (Tobams Group, in-house) or name the owning organisation with `?userId`. A non-admin naming another id gets a 403.
 
   **Body:** one `jobPostId`, `role` and optional `message` for the batch, and one item per applicant with its own `date`, `startTime` and `endTime`. The frontend spaces the times out.
