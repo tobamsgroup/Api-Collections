@@ -282,6 +282,8 @@ examples:
 docs: |-
   ## Admin feedback list
 
+  > Status on 1 Dec 2026: staging has no `search`, `sortBy` or `sortOrder` yet. `dev` has them, with `search` matching the whole phrase. The per-word search and the `_id` tie-break described below come with backend PR tobamsgroup/Tobams-Group-BE#932 (open).
+
   `GET /feedbacks?type=&page=&limit=&search=&sortBy=&sortOrder=`. Roles: `Super_Admin`, or `Admin` with any privilege.
 
   **Query**
