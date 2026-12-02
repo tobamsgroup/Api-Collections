@@ -160,7 +160,7 @@ docs: |-
   **Query** (unknown keys ignored)
   - `page` (default 1), `limit` (default 10, max 100; `0` or a non-integer is a 400).
   - `sort`: `asc` | `desc` (default `desc`), on the date column, `_id` tie-break. No other sort key.
-  - `search`: blank = no filter. Split on whitespace (max 6 terms); every term must match one of the fields below, case-insensitive substring. Before backend PR #920 the search matched a single name field only, so a full name, an email or the other party's name returned zero rows; that is the zero-result case, a defect.
+  - `search`: blank = no filter. Split on whitespace (max 6 terms); every term must match one of the fields below, case-insensitive substring.
 
   **Response:** `data: { data: rows, pagination: { total, page, limit, pages, hasNext, hasPrev } }`. `pagination.total` follows `search`. Badge counts come from `GET /admin/mentorship/summary` and ignore search.
 

@@ -30,13 +30,13 @@ docs: |-
 
   `PATCH /courses/category/:id`. Roles: `Super_Admin`, or `Admin` with `SUPER` or `ASSESSMENT MANAGER`.
 
-  **Body:** `name` and/or `description`, at least one. Any other key (`courses`, operators) is ignored. (Before backend PR #920 the body was written as sent.)
+  **Body:** `name` and/or `description`, at least one. Any other key (`courses`, operators) is ignored.
 
   **Rename:** courses are linked to their category by name, so a rename also moves every course under the old name.
 
   **Responses**
   - 200 `{ "success": true, "message": "Course category updated successfully", "data": { "_id", "name", "description", "courses": [ids], "createdAt", "updatedAt" } }`
   - 400 malformed id (`Invalid course category ID`), empty body, blank name
-  - 404 unknown id (before backend PR #920: 400 `No course category updated`)
+  - 404 unknown id
   - 409 `Course category already exists` (name used by another category)
   - 401 / 403

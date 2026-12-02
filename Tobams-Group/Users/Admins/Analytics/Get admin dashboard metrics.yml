@@ -141,7 +141,7 @@ docs: |-
       "dateRange": { "startDate": null, "endDate": "2026-10-13T23:59:59.999Z" } } }
   ```
 
-  **400** (malformed date, or `startDate` after `endDate`). Same body for both (until backend PR #920 the reversed range was answered with `success: true`).
+  **400** (malformed date, or `startDate` after `endDate`). Same body for both.
   ```json
   { "success": false, "error": "ValidationError", "message": "endDate: startDate must be before or equal to endDate" }
   ```

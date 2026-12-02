@@ -23,7 +23,7 @@ settings:
 docs: |-
   Deletes an organisation request. An admin may delete any request; an `ORGANISATION` account only one it owns (`contactPersonEmail` matches its own `Contact.email`, case-insensitive).
 
-  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required (this was open to any organisation before PR #869).
+  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required.
 
   **Path params**
   - `id` (Mongo `_id`, required). Not yet validated at the route level — a malformed id surfaces as a Mongoose cast error (500), not a 400 (tracked known gap).

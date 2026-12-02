@@ -25,7 +25,7 @@ docs: |-
 
   **Image:** optional multipart file field `image` (one file, image or video, same type/size limits as create). A text `image` URL is ignored. The previous file is not deleted.
 
-  **Ignored:** `userId`, `applicantCount`, any other key. Before backend PR #920 the body was written as sent and an image file was dropped.
+  **Ignored:** `userId`, `applicantCount`, any other key.
 
   **Responses**
   - 200 `{ "success": true, "message": "Event updated successfully", "data": { …updated event } }`

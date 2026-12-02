@@ -23,7 +23,7 @@ settings:
 docs: |-
   Fetches a single organisation request. An admin may fetch any request; an `ORGANISATION` account only one whose `contactPersonEmail` matches its own `Contact.email` (case-insensitive) — a request owned by someone else is a 403, not a leaked read.
 
-  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required (this was public before PR #869).
+  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required.
 
   **Path params**
   - `id` (Mongo `_id`, required). Not yet validated at the route level — a malformed id surfaces as a Mongoose cast error (500), not a 400 (tracked known gap).

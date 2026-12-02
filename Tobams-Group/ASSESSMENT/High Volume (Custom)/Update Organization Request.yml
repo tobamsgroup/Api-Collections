@@ -33,7 +33,7 @@ docs: |-
 
   **`contactPersonEmail` is admin-only to change** — it's the ownership key, so an organisation changing it could hand its own request to another account or drop it out of its own view. An organisation resending its own current email (any case) is fine; changing it to any other value is a 403, and nothing is written.
 
-  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required (this was open to any organisation before PR #869).
+  **Access:** `ADMIN`/`SUPER_ADMIN`/`ORGANISATION` only, token required.
 
   **Path params**
   - `id` (Mongo `_id`, required). Not yet validated at the route level — a malformed id surfaces as a Mongoose cast error (500), not a 400 (tracked known gap).
