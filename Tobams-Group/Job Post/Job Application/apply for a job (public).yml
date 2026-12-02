@@ -149,7 +149,7 @@ examples:
 docs: |-
   No token needed.
 
-  **Only for in-house posts with `acceptPublicApplications: true`.** Any other post (the flag `false`, the default for new posts) answers 403 and nothing is saved; the applicant signs up and applies through `POST /job-apply`. A post that isn't Published is also a 403. Posts created before the flag existed were set to `true`.
+  **Only for in-house posts with `acceptPublicApplications: true`.** Any other post (the flag `false`, the default for new posts) answers 403 and nothing is saved; the applicant signs up and applies through `POST /job-apply`. A post that isn't Published is also a 403. Posts created before the flag existed have no stored value and are treated as `false`; an admin turns one on with `PATCH /job_in_house/:jobID`.
 
   **Applying again:** email matches in any case, so `Ada@x.com` and `ada@x.com` are the same applicant on a post.
 

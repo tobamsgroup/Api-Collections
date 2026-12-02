@@ -238,4 +238,4 @@ docs: |-
   - `true`: the frontend can show the public application form; the public route accepts it.
   - `false` or not sent: applicants must sign up and apply through `POST /job-apply`. The public route answers 403.
 
-  Change it later with `PATCH /job_in_house/:jobID` (`{ "acceptPublicApplications": true }`). It is returned on every in-house post read (`GET /job_in_house/all`, `/admin/all`, `/id/:jobId`, `GET /jobs`). Client posts don't have it.
+  Change it later with `PATCH /job_in_house/:jobID` (`{ "acceptPublicApplications": true }`). It is returned on every in-house post read (`GET /job_in_house/all`, `/admin/all`, `/id/:jobId`, `GET /jobs`); posts created before the flag existed may omit it, which means `false`. Client posts don't have it.
