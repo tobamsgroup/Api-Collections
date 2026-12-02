@@ -67,7 +67,8 @@ http:
           "extraText": "If you are passionate about social media, digital growth, and content creation, and you are eager to build your career in a fast-paced environment, Tobams Group would love to hear from you.",
           "currencySymbol": "N",
           "salaryMinRange": null,
-          "salaryMaxRange": null
+          "salaryMaxRange": null,
+          "acceptPublicApplications": false // optional boolean, default false. true lets people apply without an account (POST /job-apply/public)
       }
   auth:
     type: bearer
@@ -228,3 +229,13 @@ examples:
                   "updatedAt": "2024-07-30T23:33:45.722Z"
               }
           }
+
+docs: |-
+  Admin or Super Admin (`SUPER` or `JOB_POST`).
+
+  **`acceptPublicApplications`** (optional boolean, default `false`): whether people can apply to this post without an account, through `POST /job-apply/public`.
+
+  - `true`: the frontend can show the public application form; the public route accepts it.
+  - `false` or not sent: applicants must sign up and apply through `POST /job-apply`. The public route answers 403.
+
+  Change it later with `PATCH /job_in_house/:jobID` (`{ "acceptPublicApplications": true }`). It is returned on every in-house post read (`GET /job_in_house/all`, `/admin/all`, `/id/:jobId`, `GET /jobs`). Client posts don't have it.

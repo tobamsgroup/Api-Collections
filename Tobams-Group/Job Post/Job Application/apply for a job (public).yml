@@ -130,9 +130,26 @@ examples:
             "error": "BadRequestError",
             "message": "We could not accept your application for this job"
           }
+  - name: Post does not accept public applications
+    request:
+      url: "{{BASE}}/job-apply/public"
+      method: POST
+    response:
+      status: 403
+      statusText: Forbidden
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "AuthorizationError",
+            "message": "This job does not accept applications without an account. Please sign up to apply."
+          }
 
 docs: |-
   No token needed.
+
+  **Only for in-house posts with `acceptPublicApplications: true`.** Any other post (the flag `false`, the default for new posts) answers 403 and nothing is saved; the applicant signs up and applies through `POST /job-apply`. A post that isn't Published is also a 403. Posts created before the flag existed were set to `true`.
 
   **Applying again:** email matches in any case, so `Ada@x.com` and `ada@x.com` are the same applicant on a post.
 
