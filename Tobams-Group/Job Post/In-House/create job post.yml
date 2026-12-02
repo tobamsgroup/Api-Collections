@@ -224,6 +224,7 @@ examples:
                   "salaryMinRange": 2000000,
                   "salaryMaxRange": 4500000,
                   "owner": "In-House",
+                  "acceptPublicApplications": false,
                   "_id": "66a978598e297eba4ccf9d9a",
                   "createdAt": "2024-07-30T23:33:45.722Z",
                   "updatedAt": "2024-07-30T23:33:45.722Z"

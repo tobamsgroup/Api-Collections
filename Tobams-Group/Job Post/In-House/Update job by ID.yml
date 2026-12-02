@@ -12,11 +12,10 @@ http:
       type: path
   body:
     type: json
-    data: "{\r
-
-      \    \"postStatus\": \"Closed\"\r
-
-      }"
+    data: |-
+      {
+          "acceptPublicApplications": true // optional boolean. true: people can apply without an account (POST /job-apply/public)
+      }
   auth:
     type: bearer
     token: "{{admin_access}}"
@@ -35,15 +34,11 @@ examples:
       method: PATCH
       body:
         type: json
-        data: "{\r
-
-          \    \"region\": [\r
-
-          \        \"Abuja\"\r
-
-          \    ]\r
-
-          }"
+        data: |-
+          {
+              "region": ["Abuja"],
+              "acceptPublicApplications": true
+          }
     response:
       statusText: "200"
       headers:
@@ -125,7 +120,41 @@ examples:
                   "salaryMinRange": 2000000,
                   "salaryMaxRange": 4500000,
                   "owner": "In-House",
+                  "acceptPublicApplications": true,
                   "createdAt": "2024-07-30T23:33:45.722Z",
                   "updatedAt": "2024-07-31T01:02:55.758Z"
               }
           }
+  - name: Invalid body
+    request:
+      url: "{{BASE}}/job_in_house/:jobID"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+              "acceptPublicApplications": "yes",
+              "owner": "Client"
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "acceptPublicApplications: Invalid input: expected boolean, received string;  Unrecognized key: \"owner\""
+          }
+
+docs: |-
+  Admin or Super Admin (`SUPER` or `JOB_POST`). Send only the fields to change; at least one is required.
+
+  **Accepted fields:** `title`, `jobDescription`, `companyName`, `contractType`, `location`, `industry`, `jobType`, `region` (at least one), `jobData`, `isCoverLetterRequired`, `extraText`, `education`, `currencySymbol`, `salaryMinRange`, `salaryMaxRange`, `deadlineDate`, `visibility`, `duration`, `status` (`Published`, `Draft`, `Inactive`, `Rejected`) and `acceptPublicApplications` (boolean).
+
+  **`acceptPublicApplications`:** `true` lets people apply without an account through `POST /job-apply/public`; `false` sends them to sign up. Posts created before the field existed have none stored, which means `false`.
+
+  **400 (nothing saved):** an empty body, a wrong type (e.g. `"acceptPublicApplications": "yes"`), an unknown status, or any other key, including server-managed ones (`owner`, `userId`, `applicationCount`, `adminAction`), the old `postStatus`, and Mongo operators.
+
+  Malformed `:jobID` is a 400, an unknown one a 404. `data` is the updated post.
