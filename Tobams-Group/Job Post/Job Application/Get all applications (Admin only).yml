@@ -15,7 +15,7 @@ http:
     - name: clientId
       value: ""
       type: query
-      description: "Optional. 24-hex id. Checked for format but does not filter this list, see docs"
+      description: "Optional. 24-hex id of an organisation. Leave out for every organisation"
       disabled: true
     - name: dateFilter
       value: 3 days ago
@@ -970,7 +970,7 @@ docs: |-
 
   **Blank values:** a blank `workMode`, `location`, `experienceLevel`, `employmentType`, `dateFilter`, `from` or `to` means no filter. A blank `stage`, `role`, `search`, `clientId`, `sortPreset`, `page` or `limit` is a 400, so leave those out instead.
 
-  **`clientId`** is checked for format but does not filter this list. To list one organisation's applications as an admin, use `GET /job-apply/tech-talents?clientId=<organisation id>`.
+  **`clientId`** limits the rows, `pagination` and `stageCounts` to one organisation's applications. Leave it out for every organisation. An organisation with no applications is a 200 with an empty `result`.
 
   **Inputs ignore case and surrounding spaces:** `stage`, `role`, `dateFilter`, `sortPreset`, `workMode`, `experienceLevel`, `employmentType`. `stage=Interviewed` is still accepted and means `Interview`. Unknown values are a 400.
 
