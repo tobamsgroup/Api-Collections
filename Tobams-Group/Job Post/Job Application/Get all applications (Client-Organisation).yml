@@ -57,6 +57,26 @@ http:
       type: query
       description: "YYYY-MM-DD. Only with dateFilter=custom, where it is required. Not before from"
       disabled: true
+    - name: workMode
+      value: "hybrid"
+      type: query
+      description: "Optional. One of onsite|remote|hybrid. Any case, 'on-site' is accepted. One value only"
+      disabled: true
+    - name: location
+      value: "Lagos, Nigeria"
+      type: query
+      description: "Optional. Free text, max 100 characters. City, state or country. Commas split terms and every term must match"
+      disabled: true
+    - name: experienceLevel
+      value: "senior"
+      type: query
+      description: "Optional. any|entry|mid|senior. entry = 0-1 years or none recorded, mid = 2-5, senior = 6+"
+      disabled: true
+    - name: employmentType
+      value: "full-time,temporary"
+      type: query
+      description: "Optional. full-time|part-time|temporary. Comma-separated or repeated, matches any. temporary = Contract, Freelance or Temporary"
+      disabled: true
   auth:
     type: bearer
     token: "{{admin_access}}"
@@ -69,6 +89,192 @@ settings:
   forwardAuthorizationHeader: true
 
 examples:
+  - name: "Success"
+    request:
+      url: "{{BASE}}/job-apply/tech-talents"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Client job applications fetched successfully",
+            "data": {
+              "result": [
+                {
+                  "applicationId": "6b1a2000000000000000000a",
+                  "jobPostId": "6b1a3000000000000000000a",
+                  "candidateId": "6b1a1000000000000000000a",
+                  "candidatePhoto": "https://example.com/photos/dianne.png",
+                  "candidateName": "Dianne Russell",
+                  "candidateEmail": "dianne.russell@example.com",
+                  "appliedRole": "Product Designer",
+                  "company": "Example Company",
+                  "applicationDate": "2026-12-06T09:30:00.000Z",
+                  "currentStage": "Interview",
+                  "rejectedAtStage": null,
+                  "attachmentCount": 1
+                },
+                {
+                  "applicationId": "6b1a2000000000000000000c",
+                  "jobPostId": "6b1a3000000000000000000b",
+                  "candidateId": "6b1a1000000000000000000c",
+                  "candidatePhoto": "https://example.com/photos/ronald.png",
+                  "candidateName": "Ronald Richards",
+                  "candidateEmail": "ronald.richards@example.com",
+                  "appliedRole": "Design Intern",
+                  "company": "Example Company",
+                  "applicationDate": "2026-12-05T09:30:00.000Z",
+                  "currentStage": "Shortlisted",
+                  "rejectedAtStage": null,
+                  "attachmentCount": 1
+                },
+                {
+                  "applicationId": "6b1a2000000000000000000b",
+                  "jobPostId": "6b1a3000000000000000000a",
+                  "candidateId": "6b1a1000000000000000000b",
+                  "candidatePhoto": null,
+                  "candidateName": "Cameron Williams",
+                  "candidateEmail": "cameron.williams@example.com",
+                  "appliedRole": "Product Designer",
+                  "company": "Example Company",
+                  "applicationDate": "2026-11-27T09:30:00.000Z",
+                  "currentStage": "Rejected",
+                  "rejectedAtStage": "Assessment",
+                  "attachmentCount": 1
+                }
+              ],
+              "pagination": {
+                "page": 1,
+                "limit": 10,
+                "total": 3,
+                "pages": 1,
+                "hasNext": false,
+                "hasPrev": false
+              },
+              "stageCounts": {
+                "Applied": 0,
+                "Shortlisted": 1,
+                "Assessment": 0,
+                "Interview": 1,
+                "Hired": 0,
+                "Rejected": 1
+              }
+            }
+          }
+  - name: "Success (all filters)"
+    request:
+      url: "{{BASE}}/job-apply/tech-talents?role=Talent&stage=Interview&search=designer&workMode=hybrid&location=Lagos, Nigeria&dateFilter=1 week ago&experienceLevel=senior&employmentType=full-time,temporary&page=1&limit=10"
+      method: GET
+      params:
+        - name: role
+          value: "Talent"
+          type: query
+        - name: stage
+          value: "Interview"
+          type: query
+        - name: search
+          value: "designer"
+          type: query
+        - name: workMode
+          value: "hybrid"
+          type: query
+        - name: location
+          value: "Lagos, Nigeria"
+          type: query
+        - name: dateFilter
+          value: "1 week ago"
+          type: query
+        - name: experienceLevel
+          value: "senior"
+          type: query
+        - name: employmentType
+          value: "full-time,temporary"
+          type: query
+        - name: page
+          value: "1"
+          type: query
+        - name: limit
+          value: "10"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Client job applications fetched successfully",
+            "data": {
+              "result": [
+                {
+                  "applicationId": "6b1a2000000000000000000a",
+                  "jobPostId": "6b1a3000000000000000000a",
+                  "candidateId": "6b1a1000000000000000000a",
+                  "candidatePhoto": "https://example.com/photos/dianne.png",
+                  "candidateName": "Dianne Russell",
+                  "candidateEmail": "dianne.russell@example.com",
+                  "appliedRole": "Product Designer",
+                  "company": "Example Company",
+                  "applicationDate": "2026-12-06T09:30:00.000Z",
+                  "currentStage": "Interview",
+                  "rejectedAtStage": null,
+                  "attachmentCount": 1
+                }
+              ],
+              "pagination": {
+                "page": 1,
+                "limit": 10,
+                "total": 1,
+                "pages": 1,
+                "hasNext": false,
+                "hasPrev": false
+              },
+              "stageCounts": {
+                "Applied": 0,
+                "Shortlisted": 0,
+                "Assessment": 0,
+                "Interview": 1,
+                "Hired": 0,
+                "Rejected": 0
+              }
+            }
+          }
+  - name: "Validation error (unknown filter values)"
+    request:
+      url: "{{BASE}}/job-apply/tech-talents?workMode=hybrid,remote&employmentType=gig"
+      method: GET
+      params:
+        - name: workMode
+          value: "hybrid,remote"
+          type: query
+        - name: employmentType
+          value: "gig"
+          type: query
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "workMode: Invalid option: expected one of \"onsite\"|\"remote\"|\"hybrid\"; employmentType.0: Invalid option: expected one of \"full-time\"|\"part-time\"|\"temporary\""
+          }
   - name: Empty data
     request:
       url: "{{BASE}}/job-apply/tech-talents"
@@ -493,7 +699,7 @@ examples:
               }
             }
           }
-  - name: Success
+  - name: Success (before jobPostId, candidatePhoto and rejectedAtStage)
     request:
       url: "{{BASE}}/job-apply/tech-talents"
       method: GET
@@ -632,7 +838,41 @@ examples:
           }
 
 docs: |-
-  **Inputs ignore case and surrounding spaces:** `stage`, `role`, `dateFilter`, `sortPreset`. `stage=Interviewed` is still accepted and means `Interview`. Unknown values are a 400.
+  Lists job applications to one organisation, newest first, paginated. No request body.
+
+  **Access:** `Super_Admin`, or `Admin` with the Super, Job Post or User Management privilege, or an `Organisation` for its own applications.
+
+  **Filters panel mapping:**
+
+  | Panel | Param | Values |
+  | --- | --- | --- |
+  | Location: Onsite, Remote, Hybrid | `workMode` | `onsite`, `remote`, `hybrid` |
+  | Date of posting: All time | `dateFilter` | leave it out |
+  | Last 24 hours, Last 3 days, Last 7 days | `dateFilter` | `last 24 hours`, `3 days ago`, `1 week ago` |
+  | Work experience: Any, Entry Level, Mid Level, Senior | `experienceLevel` | `any`, `entry`, `mid`, `senior` |
+  | Type of employment: Full-time, Temporary, Part-time | `employmentType` | `full-time`, `temporary`, `part-time` (several allowed) |
+
+  **Clear All:** send none of these params.
+
+  **Combining:** different filters are ANDed. Several `employmentType` values are ORed.
+
+  **`workMode`** matches the candidate's preferred work mode. Each value matches only itself, and a candidate who listed both On-site and Hybrid matches either. It is not the same as `location`, which is a place.
+
+  **`location`** matches the application's own location or country, the applicant's city, state or country, or a preferred location on their profile.
+
+  **`dateFilter`** filters on the application date.
+
+  **Guest applications** have no account, so `workMode`, `experienceLevel` (except `any`) and `employmentType` leave them out. `location` can still match them.
+
+  **`search`** looks for the whole text as typed in the application, including name, email, job title, company, location and cover letter.
+
+  **`sortPreset`** limits the application dates: `seven_days_ago`, `this_month` or `last_month`. `most_recent` sets no limit. Rows are always newest first. It applies together with `dateFilter`.
+
+  **Blank values:** a blank `workMode`, `location`, `experienceLevel`, `employmentType`, `dateFilter`, `from` or `to` means no filter. A blank `stage`, `role`, `search`, `clientId`, `sortPreset`, `page` or `limit` is a 400, so leave those out instead.
+
+  **`clientId`** picks the organisation when an admin calls this. Without it, an admin gets applications stored under their own id.
+
+  **Inputs ignore case and surrounding spaces:** `stage`, `role`, `dateFilter`, `sortPreset`, `workMode`, `experienceLevel`, `employmentType`. `stage=Interviewed` is still accepted and means `Interview`. Unknown values are a 400.
 
   **Stages:** `Applied`, `Shortlisted`, `Assessment`, `Interview`, `Hired`, `Rejected`.
 

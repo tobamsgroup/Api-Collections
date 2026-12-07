@@ -7,14 +7,54 @@ http:
   method: GET
   url: "{{BASE}}/talents?page=1&limit=10"
   params:
+    - name: workMode
+      value: "hybrid"
+      type: query
+      description: "Optional. One of onsite|remote|hybrid. Any case, 'on-site' is accepted. One value only"
+      disabled: true
+    - name: location
+      value: "Lagos, Nigeria"
+      type: query
+      description: "Optional. Free text, max 100 characters. City, state or country. Commas split terms and every term must match"
+      disabled: true
+    - name: dateFilter
+      value: "1 week ago"
+      type: query
+      description: "Optional. 'last 24 hours'|'3 days ago'|'1 week ago'|'1 month ago'|'custom'. Any case. Leave out for all time"
+      disabled: true
+    - name: from
+      value: "2026-11-01"
+      type: query
+      description: "YYYY-MM-DD. Only with dateFilter=custom, where it is required"
+      disabled: true
+    - name: to
+      value: "2026-11-30"
+      type: query
+      description: "YYYY-MM-DD, whole day included. Only with dateFilter=custom, where it is required. Not before from"
+      disabled: true
+    - name: experienceLevel
+      value: "senior"
+      type: query
+      description: "Optional. any|entry|mid|senior. entry = 0-1 years or none recorded, mid = 2-5, senior = 6+"
+      disabled: true
+    - name: employmentType
+      value: "full-time,temporary"
+      type: query
+      description: "Optional. full-time|part-time|temporary. Comma-separated or repeated, matches any. temporary = Contract, Freelance or Temporary"
+      disabled: true
+    - name: search
+      value: "designer figma"
+      type: query
+      description: "Optional. Max 200 characters. Words are split on spaces (first 6 used) and every word must match name, occupation, title, skills, bio, job titles or preferred role"
+      disabled: true
     - name: page
       value: "1"
       type: query
-      description: Default to 1
+      description: "Optional. Default 1. An invalid value falls back to 1"
     - name: limit
       value: "10"
       type: query
-      description: Default to 10
+      description: "Optional. Default 10, max 100. An invalid value falls back to 10"
   auth:
     type: bearer
     token: "{{client_access}}"
@@ -24,3 +64,304 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+
+examples:
+  - name: "Success"
+    request:
+      url: "{{BASE}}/talents?page=1&limit=10"
+      method: GET
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: limit
+          value: "10"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Talents retrieved successfully",
+            "data": {
+              "currentCount": 2,
+              "totalCount": 2,
+              "counts": {
+                "talents": 2,
+                "interns": 2
+              },
+              "usersObj": [
+                {
+                  "_id": "6b1a1000000000000000000a",
+                  "title": "Senior Product Designer",
+                  "occupation": "Product Designer",
+                  "bio": "Product designer focused on fintech apps.",
+                  "firstName": "Dianne",
+                  "lastName": "Russell",
+                  "email": "dianne.russell@example.com",
+                  "telephone": "+2348012345678",
+                  "location": {
+                    "city": "Lagos",
+                    "state": "Lagos",
+                    "country": "Nigeria"
+                  },
+                  "photo": "https://example.com/photos/dianne.png",
+                  "profile": "Talent",
+                  "accountStatus": "Active",
+                  "skills": [
+                    "Figma",
+                    "Design Systems"
+                  ],
+                  "mentorshipType": [],
+                  "currentCompany": "Example Pay",
+                  "currentRole": "Product Designer",
+                  "averageRating": 0,
+                  "createdAt": "2026-12-05T09:30:00.000Z",
+                  "updatedAt": "2026-12-05T09:30:00.000Z",
+                  "yearsOfExperience": "7+",
+                  "isPeer": false,
+                  "isOnline": true,
+                  "lastSeen": "2026-12-07T08:45:12.000Z",
+                  "isSaved": true
+                },
+                {
+                  "_id": "6b1a1000000000000000000b",
+                  "occupation": "Backend Engineer",
+                  "bio": "Node.js engineer.",
+                  "firstName": "Cameron",
+                  "lastName": "Williams",
+                  "email": "cameron.williams@example.com",
+                  "telephone": "+2348012345678",
+                  "location": {
+                    "city": "Accra",
+                    "state": "Greater Accra",
+                    "country": "Ghana"
+                  },
+                  "photo": "",
+                  "profile": "Talent",
+                  "accountStatus": "Active",
+                  "skills": [
+                    "Node.js",
+                    "MongoDB"
+                  ],
+                  "mentorshipType": [],
+                  "averageRating": 0,
+                  "createdAt": "2026-11-17T09:30:00.000Z",
+                  "updatedAt": "2026-11-17T09:30:00.000Z",
+                  "yearsOfExperience": "3+",
+                  "isPeer": false,
+                  "isOnline": false,
+                  "lastSeen": "2026-12-07T08:45:12.000Z",
+                  "isSaved": false
+                }
+              ]
+            }
+          }
+  - name: "Success (all filters)"
+    request:
+      url: "{{BASE}}/talents?workMode=hybrid&location=Lagos, Nigeria&dateFilter=1 week ago&experienceLevel=senior&employmentType=full-time,temporary&search=designer figma&page=1&limit=10"
+      method: GET
+      params:
+        - name: workMode
+          value: "hybrid"
+          type: query
+        - name: location
+          value: "Lagos, Nigeria"
+          type: query
+        - name: dateFilter
+          value: "1 week ago"
+          type: query
+        - name: experienceLevel
+          value: "senior"
+          type: query
+        - name: employmentType
+          value: "full-time,temporary"
+          type: query
+        - name: search
+          value: "designer figma"
+          type: query
+        - name: page
+          value: "1"
+          type: query
+        - name: limit
+          value: "10"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Talents retrieved successfully",
+            "data": {
+              "currentCount": 1,
+              "totalCount": 1,
+              "counts": {
+                "talents": 1,
+                "interns": 0
+              },
+              "usersObj": [
+                {
+                  "_id": "6b1a1000000000000000000a",
+                  "title": "Senior Product Designer",
+                  "occupation": "Product Designer",
+                  "bio": "Product designer focused on fintech apps.",
+                  "firstName": "Dianne",
+                  "lastName": "Russell",
+                  "email": "dianne.russell@example.com",
+                  "telephone": "+2348012345678",
+                  "location": {
+                    "city": "Lagos",
+                    "state": "Lagos",
+                    "country": "Nigeria"
+                  },
+                  "photo": "https://example.com/photos/dianne.png",
+                  "profile": "Talent",
+                  "accountStatus": "Active",
+                  "skills": [
+                    "Figma",
+                    "Design Systems"
+                  ],
+                  "mentorshipType": [],
+                  "currentCompany": "Example Pay",
+                  "currentRole": "Product Designer",
+                  "averageRating": 0,
+                  "createdAt": "2026-12-05T09:30:00.000Z",
+                  "updatedAt": "2026-12-05T09:30:00.000Z",
+                  "yearsOfExperience": "7+",
+                  "isPeer": false,
+                  "isOnline": true,
+                  "lastSeen": "2026-12-07T08:45:12.000Z",
+                  "isSaved": true
+                }
+              ]
+            }
+          }
+  - name: "Empty"
+    request:
+      url: "{{BASE}}/talents?location=Atlantis"
+      method: GET
+      params:
+        - name: location
+          value: "Atlantis"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "message": "Talents retrieved successfully",
+            "data": {
+              "currentCount": 0,
+              "totalCount": 0,
+              "counts": {
+                "talents": 0,
+                "interns": 0
+              },
+              "usersObj": []
+            }
+          }
+  - name: "Validation error (unknown filter values)"
+    request:
+      url: "{{BASE}}/talents?workMode=hybrid,remote&experienceLevel=lead&employmentType=gig&dateFilter=Last 7 days"
+      method: GET
+      params:
+        - name: workMode
+          value: "hybrid,remote"
+          type: query
+        - name: experienceLevel
+          value: "lead"
+          type: query
+        - name: employmentType
+          value: "gig"
+          type: query
+        - name: dateFilter
+          value: "Last 7 days"
+          type: query
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "workMode: Invalid option: expected one of \"onsite\"|\"remote\"|\"hybrid\"; experienceLevel: Invalid option: expected one of \"any\"|\"entry\"|\"mid\"|\"senior\"; employmentType.0: Invalid option: expected one of \"full-time\"|\"part-time\"|\"temporary\"; dateFilter: Invalid option: expected one of \"last 24 hours\"|\"3 days ago\"|\"1 week ago\"|\"1 month ago\"|\"custom\""
+          }
+  - name: "Validation error (custom date range)"
+    request:
+      url: "{{BASE}}/talents?dateFilter=custom&from=2026-11-01"
+      method: GET
+      params:
+        - name: dateFilter
+          value: "custom"
+          type: query
+        - name: from
+          value: "2026-11-01"
+          type: query
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "error": "ValidationError",
+            "message": "dateFilter: Both from and to dates are required for a custom filter"
+          }
+
+docs: |-
+  Lists talents, oldest account first, paginated. No request body.
+
+  **Access:** `Super_Admin`, `Admin`, `Organisation`, `Mentor`, `Talent`. An organisation's plan must include talent pool search, otherwise 403. Admins see every account with a profile. Everyone else sees only active, verified platform users who are eligible through the career assessment.
+
+  **Filters panel mapping:**
+
+  | Panel | Param | Values |
+  | --- | --- | --- |
+  | Location: Onsite, Remote, Hybrid | `workMode` | `onsite`, `remote`, `hybrid` |
+  | Date of posting: All time | `dateFilter` | leave it out |
+  | Last 24 hours, Last 3 days, Last 7 days | `dateFilter` | `last 24 hours`, `3 days ago`, `1 week ago` |
+  | Work experience: Any, Entry Level, Mid Level, Senior | `experienceLevel` | `any`, `entry`, `mid`, `senior` |
+  | Type of employment: Full-time, Temporary, Part-time | `employmentType` | `full-time`, `temporary`, `part-time` (several allowed) |
+
+  **Clear All:** send none of these params.
+
+  **Combining:** different filters are ANDed. Several `employmentType` values are ORed.
+
+  **`workMode`** matches the candidate's preferred work mode. Each value matches only itself, and a candidate who listed both On-site and Hybrid matches either. It is not the same as `location`, which is a place.
+
+  **`location`** matches the account's city, state or country, or a preferred location on the profile.
+
+  **`dateFilter`** filters on the date the candidate's account was created.
+
+  **Blank and unknown values:** a blank filter means no filter. An unknown value is a 400, and so are `from`/`to` without `dateFilter=custom`.
+
+  **Response:** `currentCount` is the number of rows on this page. `totalCount` is every talent matching the filters. `counts` holds both tab badges, `talents` and `interns`, under the same filters. Nothing matching is a 200 with an empty `usersObj`.
+
+  **Rows:** a field with no stored value is left out (for example `title`, `currentCompany`, `currentRole`). `isSaved` is sent only to an organisation. `isOnline` and `lastSeen` are sent only when the candidate's privacy settings allow it.
