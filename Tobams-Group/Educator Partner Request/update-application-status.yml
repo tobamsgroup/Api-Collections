@@ -1,0 +1,63 @@
+info:
+  name: Update Educator Partner Request Status
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{BASE}}/educator-partner-requests/{{REQUEST_ID}}/status"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "Approved"
+      }
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Approve Educator Partner Request
+    request:
+      url: "{{BASE}}/educator-partner-requests/{{REQUEST_ID}}/status"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+            "status": "Approved"
+          }
+    response:
+      statusText: "200"
+      body:
+        type: json
+        data: |-
+          {
+            "status": "success",
+            "message": "The educator request has been approved. You can proceed to create the educators workspace"
+          }
+
+  - name: Reject Educator Partner Request
+    request:
+      url: "{{BASE}}/educator-partner-requests/{{REQUEST_ID}}/status"
+      method: PATCH
+      body:
+        type: json
+        data: |-
+          {
+            "status": "Rejected"
+          }
+    response:
+      statusText: "200"
+      body:
+        type: json
+        data: |-
+          {
+            "status": "success",
+            "message": "The educator request has been rejected and the contact person has been notified by email."
+          }

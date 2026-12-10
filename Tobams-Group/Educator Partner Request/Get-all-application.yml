@@ -1,0 +1,75 @@
+info:
+  name: Get All Educator Partner Requests
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE}}/educator-partner-requests?page=1&limit=10"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: limit
+      value: "10"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: status
+      value: ""
+      type: query
+    - name: industry
+      value: ""
+      type: query
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get All Requests
+    request:
+      url: "{{BASE}}/educator-partner-requests?page=1&limit=10"
+      method: GET
+    response:
+      statusText: "200"
+      body:
+        type: json
+        data: |-
+          {
+            "status": "success",
+            "message": "Educator partner requests retrieved successfully",
+            "data": {
+              "currentCount": 10,
+              "totalCount": 25,
+              "totalPages": 3,
+              "currentPage": 1,
+              "requests": []
+            }
+          }
+
+  - name: Filter Requests
+    request:
+      url: "{{BASE}}/educator-partner-requests?page=1&limit=10&status=Pending&industry=University"
+      method: GET
+    response:
+      statusText: "200"
+      body:
+        type: json
+        data: |-
+          {
+            "status": "success",
+            "message": "Educator partner requests retrieved successfully",
+            "data": {
+              "currentCount": 1,
+              "totalCount": 1,
+              "totalPages": 1,
+              "currentPage": 1,
+              "requests": []
+            }
+          }
