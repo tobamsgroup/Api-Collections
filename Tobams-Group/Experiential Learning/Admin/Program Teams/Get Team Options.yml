@@ -1,0 +1,28 @@
+info:
+  name: Get Team Options
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/teams/options"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  `[{ _id, name }]` sorted by name, for the Team dropdowns in the learner modals. `[]` when there are none.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).

@@ -1,0 +1,36 @@
+info:
+  name: Get Activities
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE}}/experiential-learning/admin/activities"
+  params:
+    - name: page
+      value: ""
+      type: query
+      description: "Default 1."
+      disabled: true
+    - name: limit
+      value: ""
+      type: query
+      description: "Default 10, max 100."
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  The activity feed, newest first. Entries are written for educator partner requests, project brief submissions, workspace create/delete and the Educator Admin invite.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  **Response:** `{ data, pagination }`.

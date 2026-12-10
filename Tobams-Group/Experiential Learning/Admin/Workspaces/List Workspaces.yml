@@ -1,0 +1,68 @@
+info:
+  name: List Workspaces
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE}}/experiential-learning/admin/workspaces"
+  params:
+    - name: search
+      value: ""
+      type: query
+      description: "Up to 6 whitespace terms; each must match the workspace name or the Educator Admin email (`organisationEmail`)."
+      disabled: true
+    - name: institutionType
+      value: "University"
+      type: query
+      description: "University, Training Provider, Government Program, Corporate Academy, Other. Repeat or comma-separate. Any case."
+      disabled: true
+    - name: status
+      value: "Active"
+      type: query
+      description: "Active or Inactive, any case."
+      disabled: true
+    - name: dateFilter
+      value: ""
+      type: query
+      description: "DateRange value on `createdAt`, any case. `custom` needs `from` and `to`."
+      disabled: true
+    - name: from
+      value: ""
+      type: query
+      description: "YYYY-MM-DD, with dateFilter=custom."
+      disabled: true
+    - name: to
+      value: ""
+      type: query
+      description: "YYYY-MM-DD, with dateFilter=custom."
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      description: "Default 1."
+      disabled: true
+    - name: limit
+      value: ""
+      type: query
+      description: "Default 10, max 100."
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Workspaces table, newest first (`createdAt`, then `_id`).
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  Blank values mean no filter; an unknown enum value is a 400.
+
+  **Response:** `{ data, pagination }`. Each row carries `programsCount`. Empty is `200 []`.

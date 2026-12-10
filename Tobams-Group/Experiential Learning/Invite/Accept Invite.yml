@@ -1,0 +1,40 @@
+info:
+  name: Accept Invite
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/invite/accept"
+  body:
+    type: json
+    data: |-
+      {
+        "token": "",
+        "password": "Str0ng!Passw0rd",
+        "telephone": "+2348012345678",
+        "firstName": "Chidi",
+        "lastName": "Eze"
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Public, no login. Accepts an invite.
+
+  **Rate limit:** 10 requests per 15 minutes per IP; over it is a 429 with `Retry-After`.
+
+  - **No account for the invite email:** `password` (8+ chars with upper, lower, number and symbol) and `telephone` (`+` then digits) are required. An `Individual` account is created, already verified. Names default to the invite's and can be corrected here.
+  - **Account exists:** the member is linked to it; `password`, `telephone` and names are ignored and the account is untouched.
+
+  The link dies after a successful accept. No session is returned: send the user to login.
+
+  **Response:** `data: { email, role, accountCreated, workspace, program }`.
+
+  **Errors:** missing/weak fields 400; unknown, used or removed 404 (also the loser of a double submit); expired 400.

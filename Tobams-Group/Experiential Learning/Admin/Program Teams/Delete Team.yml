@@ -1,0 +1,34 @@
+info:
+  name: Delete Team
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/teams/:teamId"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: teamId
+      value: ""
+      type: path
+      description: "24-hex team id. Another program's team is the same 404 as a missing one."
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Deletes the team and unassigns its learners in one transaction. Learners stay in the program.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  **Response:** `data: { _id, name, learnersUnassigned }`. A second delete is a 404.

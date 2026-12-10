@@ -1,0 +1,48 @@
+info:
+  name: Bulk Add Learners
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners/bulk"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+  body:
+    type: json
+    data: |-
+      {
+        "learners": [
+          {
+            "email": "learner5@unilag.edu.ng",
+            "firstName": "Bola",
+            "lastName": "Ade"
+          },
+          {
+            "email": "learner6@unilag.edu.ng"
+          }
+        ],
+        "teamId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Adds 1-5000 learners (the Ready rows of Preview Learners CSV) in one transaction.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  Emails already in the program are **skipped and reported**, not refused. A repeat inside the body is a 400.
+
+  **Response:** 201 if any were added, else 200. `data: { requested, addedCount, skippedCount, skipped: [{ email, reason }], invitesSent, invitesFailed }`.

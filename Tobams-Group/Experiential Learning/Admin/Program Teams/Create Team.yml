@@ -1,0 +1,42 @@
+info:
+  name: Create Team
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/teams"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Team Alpha",
+        "learnerIds": [],
+        "projectBriefId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Creates a learner team, optionally with learners and a brief, in one transaction.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  - `name`: max 100, unique per program in any case (409).
+  - `learnerIds`: live learners of this program with **no team** (use List Learners `?unassigned=true`). A learner already on a team is a **409 naming their emails** and nobody is moved. Any other id is a 404.
+  - `projectBriefId`: optional; missing 404, `Rejected` 400.
+
+  **Response (201):** the team row.

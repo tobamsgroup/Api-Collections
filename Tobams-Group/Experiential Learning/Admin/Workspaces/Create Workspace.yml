@@ -1,0 +1,78 @@
+info:
+  name: Create Workspace
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/workspaces"
+  body:
+    type: json
+    data: |-
+      {
+        "workspace": {
+          "name": "University of Lagos",
+          "organisationEmail": "admin@unilag.edu.ng",
+          "institutionType": "University",
+          "country": "Nigeria"
+        },
+        "program": {
+          "name": "AI Industry Project 2027",
+          "type": "Industry Project",
+          "description": "A 12-week industry project where learners help an organisation plan its AI adoption.",
+          "startDate": "2027-01-11",
+          "endDate": "2027-04-02"
+        },
+        "team": [
+          {
+            "firstName": "Ada",
+            "lastName": "Obi",
+            "email": "ada.obi@unilag.edu.ng",
+            "role": "Program Coordinator"
+          },
+          {
+            "firstName": "Tunde",
+            "lastName": "Bello",
+            "email": "tunde.bello@unilag.edu.ng",
+            "role": "Educator Reviewer"
+          }
+        ],
+        "learners": [
+          {
+            "email": "learner1@unilag.edu.ng",
+            "firstName": "Chidi",
+            "lastName": "Eze"
+          },
+          {
+            "email": "learner2@unilag.edu.ng"
+          }
+        ],
+        "projectBriefId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  The whole Create Workspace wizard in one request: workspace, first program, optional program team, optional learners, optional project brief.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  - `workspace.institutionType`: University, Training Provider, Government Program, Corporate Academy, Other.
+  - `program.type`: Industry Project, Career Readiness, Internship Readiness, Learning Pathway, Innovation Challenge, Custom Program. Description max 100 words. Dates are `YYYY-MM-DD`; `endDate` must not be before `startDate`.
+  - `team[].role`: Program Coordinator or Educator Reviewer (max 20 members).
+  - `learners`: up to 5000 (the Ready rows from Preview Learners CSV). Body limit is 1mb on this route.
+  - `projectBriefId`: optional; blank means none. A missing brief is a 404, a `Rejected` brief a 400.
+
+  Everything is written in one transaction. The Educator Admin (`organisationEmail`), team members and learners all get an invite email with a 7-day token.
+
+  **Errors:** 400 on a repeated email (within team, within learners, or in both); 409 on a workspace name that already exists (any case).
+
+  **Response (201):** includes `invitesSent` / `invitesFailed` (`invitesSent` means queued, not delivered).

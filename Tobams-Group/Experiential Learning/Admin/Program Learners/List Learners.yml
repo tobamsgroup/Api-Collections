@@ -1,0 +1,52 @@
+info:
+  name: List Learners
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: search
+      value: ""
+      type: query
+      description: "Up to 6 terms; each must match first name, last name or email."
+      disabled: true
+    - name: unassigned
+      value: "true"
+      type: query
+      description: "`true` lists only learners with no team (Create Team picker). `false`/blank = no filter."
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      description: "Default 1."
+      disabled: true
+    - name: limit
+      value: ""
+      type: query
+      description: "Default 10, max 100."
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  The Learners tab, newest first.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  **Response:** `{ data, pagination, counts: { total } }`. `pagination.total` follows `search`/`unassigned`; `counts.total` (the "All Learners (n)" heading) never does.
+
+  **Row:** `{ _id, firstName, lastName, email, photo, team: { _id, name } | null, status, inviteStatus, dateAdded, lastActive }`. `status` is `Active` once the invite is accepted, otherwise `Pending`.

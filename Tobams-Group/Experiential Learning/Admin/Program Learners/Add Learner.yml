@@ -1,0 +1,41 @@
+info:
+  name: Add Learner
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+  body:
+    type: json
+    data: |-
+      {
+        "email": "learner4@unilag.edu.ng",
+        "firstName": "Ife",
+        "lastName": "Adeyemi",
+        "teamId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Adds one learner and sends the learner invite email.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  `firstName`, `lastName`, `teamId` are optional. **409** if the email is already a live member of the program in any role. Another program's team is a 404.
+
+  **Response (201):** `{ learner, inviteSent }` (`inviteSent` means queued).

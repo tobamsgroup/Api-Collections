@@ -1,0 +1,30 @@
+info:
+  name: Delete Workspace
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{BASE}}/experiential-learning/admin/workspaces/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: "24-hex workspace id."
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Archives the workspace, its programs, teams and members to deleted records, then deletes them, all in one transaction.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  A second delete is a 404. Malformed id 400.

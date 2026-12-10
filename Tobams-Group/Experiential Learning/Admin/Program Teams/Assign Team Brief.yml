@@ -1,0 +1,40 @@
+info:
+  name: Assign Team Brief
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/teams/:teamId/brief"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: teamId
+      value: ""
+      type: path
+      description: "24-hex team id. Another program's team is the same 404 as a missing one."
+  body:
+    type: json
+    data: |-
+      {
+        "projectBriefId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Assigns or changes the team's project brief. Independent of the program's brief and of other teams. There is no unassign.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  Missing brief 404, `Rejected` brief 400.

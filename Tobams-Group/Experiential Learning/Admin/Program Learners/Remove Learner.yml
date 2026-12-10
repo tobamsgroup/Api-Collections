@@ -1,0 +1,47 @@
+info:
+  name: Remove Learner
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners/:memberId"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: memberId
+      value: ""
+      type: path
+      description: "The learner's member row `_id` (from the learner list)."
+  body:
+    type: json
+    data: |-
+      {
+        "reasons": [
+          "Voluntary Withdrawal",
+          "Others"
+        ],
+        "note": "Moved to the evening cohort."
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Soft-removes a learner (kept for records, hidden from every list and count; the invite link dies). The same email can be added again later.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  - `reasons` (at least one, any case, deduped): Transfer to Another Institution, Voluntary Withdrawal, Change of Residence, Disciplinary Removal, Enrollment Error, Administrative Decision, Others.
+  - `note`: required when `Others` is selected, max 1000.
+
+  A second remove is a 404.

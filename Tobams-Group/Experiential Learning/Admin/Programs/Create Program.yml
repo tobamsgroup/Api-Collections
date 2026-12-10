@@ -1,0 +1,56 @@
+info:
+  name: Create Program
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/programs"
+  body:
+    type: json
+    data: |-
+      {
+        "workspaceId": "",
+        "name": "Career Readiness Bootcamp",
+        "type": "Career Readiness",
+        "description": "Six weeks of CV, interview and workplace readiness sessions.",
+        "startDate": "2027-02-01",
+        "endDate": "2027-03-15",
+        "team": [
+          {
+            "firstName": "Ada",
+            "lastName": "Obi",
+            "email": "ada.obi@unilag.edu.ng",
+            "role": "Program Coordinator"
+          }
+        ],
+        "learners": [
+          {
+            "email": "learner3@unilag.edu.ng",
+            "firstName": "Ngozi",
+            "lastName": "Okafor"
+          }
+        ],
+        "projectBriefId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  The Create Program wizard for an existing workspace, in one flat body. Field rules match the program part of Create Workspace.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  **Refused before any write:** unknown `workspaceId` 404; workspace not `Active` 400; missing brief 404, `Rejected` brief 400; a program name already in that workspace (any case) 409; repeated team/learner email 400.
+
+  The program and every member go in one transaction. Team members get the program team invite email, learners the learner invite email (7-day tokens).
+
+  **Response (201):** `data: { program, workspace: { _id, name }, teamAdded, learnersAdded, invitesSent, invitesFailed }`.

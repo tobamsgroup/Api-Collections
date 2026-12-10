@@ -1,0 +1,43 @@
+info:
+  name: Approve Project Brief
+  type: http
+  seq: 1
+
+http:
+  method: PATCH
+  url: "{{BASE}}/project-briefs/:id/status"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: "Project brief id."
+  body:
+    type: json
+    data: |-
+      {
+        "status": "Approved",
+        "internalNote": "Good fit for the AI industry project.",
+        "sendApprovalEmail": true
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Reviews a project brief once. `status` is `Approved` or `Rejected` (any case); anything else is a 400.
+
+  **Access:** `Admin` or `Super_Admin`. Malformed id 400, unknown 404.
+
+  - **Approved:** `{ status, internalNote?, sendApprovalEmail? }` (`sendApprovalEmail` defaults to `true`). With the email on, a 7-day partner invite token is minted and the approval email goes to the brief's contact email.
+  - **Rejected:** `{ status, reason, internalNote? }`; `reason` required, max 2000. The rejection email never includes the reason or the note.
+
+  Only a `Pending Review` brief can be reviewed; an already approved/rejected brief is a 400.
+
+  **Response (200):** `data: { _id, status, reviewedAt, emailStatus }`, `emailStatus` = `Sent`, `Failed` (could not be queued; the review still stands) or `Skipped`.

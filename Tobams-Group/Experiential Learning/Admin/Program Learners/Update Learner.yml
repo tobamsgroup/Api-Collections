@@ -1,0 +1,42 @@
+info:
+  name: Update Learner
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners/:memberId"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: memberId
+      value: ""
+      type: path
+      description: "The learner's member row `_id` (from the learner list)."
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Ifeoluwa",
+        "lastName": "Adeyemi",
+        "email": "ife.adeyemi@unilag.edu.ng"
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Edits a learner. Send at least one of `firstName`, `lastName`, `email`; a blank name clears it.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  Changing the email of a learner who hasn't accepted mints a **new invite token** (the old link stops working) and invites the new address. After acceptance the email can't change (400). 409 on an email already in the program.

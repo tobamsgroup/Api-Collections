@@ -1,0 +1,34 @@
+info:
+  name: Unassign Learner Team
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners/:memberId/team"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: memberId
+      value: ""
+      type: path
+      description: "The learner's member row `_id` (from the learner list)."
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Takes the learner off their team; they stay in the program. The team itself is untouched.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  **Response:** the learner row with `team: null`. A learner with no team is a 400 (so a second call is a 400); a removed learner, a team member or another program's learner is a 404.

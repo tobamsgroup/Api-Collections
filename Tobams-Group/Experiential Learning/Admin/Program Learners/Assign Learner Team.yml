@@ -1,0 +1,40 @@
+info:
+  name: Assign Learner Team
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{BASE}}/experiential-learning/admin/programs/:programId/learners/:memberId/team"
+  params:
+    - name: programId
+      value: ""
+      type: path
+      description: "24-hex program id. Malformed is a 400."
+    - name: memberId
+      value: ""
+      type: path
+      description: "The learner's member row `_id` (from the learner list)."
+  body:
+    type: json
+    data: |-
+      {
+        "teamId": ""
+      }
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Assign Team and Change Team are the same call.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  Another program's team is a 404.

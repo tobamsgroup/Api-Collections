@@ -1,0 +1,39 @@
+info:
+  name: Preview Learners CSV
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{BASE}}/experiential-learning/admin/workspaces/learners/preview"
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - "/path/to/learners.csv"
+        contentType: text/csv
+      - name: existingEmails
+        type: text
+        value: "[\"learner1@unilag.edu.ng\"]"
+  auth:
+    type: bearer
+    token: "{{admin_access}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Parses a learner CSV for the wizard's learner step. Nothing is stored.
+
+  **Access:** `Admin` or `Super_Admin` (the whole `/experiential-learning/admin` router).
+
+  - `file`: `.csv` only, max 10MB and 5000 rows. Headers are matched by letters only ("Email Address" = `email_address`); unknown columns are ignored. A missing email column or a repeated known column is a 400.
+  - `existingEmails` (optional): learners already added by hand, as a JSON array, a comma-separated string or repeated fields.
+
+  Each row comes back as `Ready`, `Invalid Email`, `Duplicate Email` (a later repeat, or one of `existingEmails`) or `Missing Email`. Send the Ready rows to Create Workspace, Create Program or Bulk Add Learners.
